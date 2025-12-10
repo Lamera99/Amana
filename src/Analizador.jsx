@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import "./Analizador.css";
 import { FaMicrophone, FaVideo, FaFileAlt, FaCloudUploadAlt } from "react-icons/fa";
 
@@ -7,6 +8,9 @@ function Analizador() {
   const [resultado, setResultado] = useState(null);
   const [loading, setLoading] = useState(false);
   const [mensaje, setMensaje] = useState("");
+
+  const navigate = useNavigate();
+
 
   const handleFileSelect = (e) => {
     const archivo = e.target.files[0];
@@ -27,20 +31,22 @@ function Analizador() {
     formData.append("file", file);
 
     try {
-      const res = await fetch("http://148.204.56.119:8001/analizar", {
+      const res = await fetch("http://localhost:8000/analizar", {
         method: "POST",
         body: formData,
       });
 
       const data = await res.json();
-      setResultado(data);
-      setMensaje("✅ Archivo analizado correctamente.");
+      navigate("/resultado", {
+      state: { resultado: data }
+      }); 
+
     } catch (error) {
       setMensaje("❌ Error al conectar con el servidor.");
     } finally {
       setLoading(false);
     }
-  };
+};
 
   return (
     <div className="analizador-container">

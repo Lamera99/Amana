@@ -1,11 +1,15 @@
+import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Analizador from "./Analizador";
+import Resultado from "./Resultado";
 
 function App() {
   return (
-    <div>
-      <h1>A </h1>
-      <Analizador />
-    </div>
+    <BrowserRouter>
+      <Routes>
+        <Route path="/" element={<Analizador />} />
+        <Route path="/resultado" element={<Resultado />} />
+      </Routes>
+    </BrowserRouter>
   );
 }
 
