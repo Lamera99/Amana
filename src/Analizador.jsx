@@ -31,7 +31,7 @@ function Analizador() {
     formData.append("file", file);
 
     try {
-      const res = await fetch("http://localhost:8000/analizar", {
+      const res = await fetch("http://localhost:8001/analizar", {
         method: "POST",
         body: formData,
       });

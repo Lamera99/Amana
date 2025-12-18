@@ -100,6 +100,9 @@ async def analizar_video(file: UploadFile = File(...)):
 
     # Analizar cada 2 frames para más velocidad
     frame_skip = 2  
+    frame_count = 0          # frames leídos
+    processed_frames = 0     # frames realmente analizados
+
 
     while cap.isOpened():
         ret, frame = cap.read()
@@ -109,9 +112,13 @@ async def analizar_video(file: UploadFile = File(...)):
 
         frame_count += 1
         if frame_count % frame_skip != 0:
-            continue  # saltar frames para optimizar
+            out.write(frame)  # ⬅️ escribe frame NO analizado
+            continue
+        processed_frames += 1
 
-        print(f">>> Procesando frame {frame_count}/{limite}")
+
+
+        print(f">>> Procesando frame {processed_frames}")
         faces = app_insight.get(frame)
         print(f"    - Rostros detectados: {len(faces)}")
 

@@ -83,3 +83,28 @@ h4 {
 .btn-volver:hover {
   background: #e76b00;
 }
+
+.pdf-buttons {
+  display: flex;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.btn-pdf {
+  background-color: #2c7be5;
+  color: white;
+  border: none;
+  padding: 10px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.btn-pdf:hover {
+  background-color: #1a5fd0;
+}
+.grafica-box {
+  margin-top: 20px;
+  width: 100%;
+}
