@@ -11,12 +11,14 @@
 /* --- Tarjeta central --- */
 .resultado-card {
   background: white;
-  width: 650px;
+  width: 100%;
+  max-width: 1200px;   /* 👈 clave */
   padding: 40px;
   border-radius: 22px;
   box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
   text-align: center;
 }
+
 
 /* --- Logo --- */
 .logo {
@@ -107,4 +109,24 @@ h4 {
 .grafica-box {
   margin-top: 20px;
   width: 100%;
+}
+
+.doble-hoja {
+  display: flex;
+  gap: 30px;
+  margin-top: 20px;
+}
+
+.hoja {
+  flex: 1;
+  background: #f8f8f8;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+}
+
+@media (max-width: 900px) {
+  .doble-hoja {
+    flex-direction: column;
+  }
 }

@@ -1,0 +1,17 @@
+{
+  "archivo": "video_recortado.mp4",
+  "frames_procesados": 1582,
+  "total_frames": 1582,
+  "emotion_stats": {
+    "angry": 225,
+    "sad": 590,
+    "disgust": 52,
+    "happy": 443,
+    "neutral": 226,
+    "fear": 45,
+    "surprise": 1
+  },
+  "inicio": 1767756059.8211987,
+  "finalizado": true,
+  "completo": true
+}

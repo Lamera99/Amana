@@ -1,0 +1,11 @@
+{
+  "archivo": "pruebas3.mp4",
+  "frames_procesados": 20,
+  "total_frames": 20,
+  "emotion_stats": {
+    "neutral": 20
+  },
+  "inicio": 1767755454.6336284,
+  "finalizado": true,
+  "completo": true
+}

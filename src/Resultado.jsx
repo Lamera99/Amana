@@ -22,6 +22,9 @@ ChartJS.register(
   Legend
 );
 
+// ================== AUDIO (SIMULADO) ==================
+
+
 
 function Resultado() {
   const location = useLocation();
@@ -102,6 +105,26 @@ const options = {
   },
 };
 
+const audioLabels = Object.keys(resultado.distribucion_audio || {});
+const audioValues = Object.values(resultado.distribucion_audio || {});
+
+
+const audioColors = audioLabels.map(
+  (emo) => EMOTION_COLORS[emo.toLowerCase()] || "#CCCCCC"
+);
+
+const audioData = {
+  labels: audioLabels,
+  datasets: [
+    {
+      label: "Eventos detectados",
+      data: audioValues,
+      backgroundColor: audioColors,
+      borderWidth: 1,
+    },
+  ],
+};
+
 
   return (
     <div className="resultado-container">
@@ -111,37 +134,77 @@ const options = {
 
         <h2 className="titulo">RESULTADO DEL ANÁLISIS</h2>
 
-        <p>
-          <strong>Emoción predominante:</strong>{" "}
-          <span style={{ color: colorPrincipal, fontWeight: "bold" }}>
-            {resultado.emocion_predominante}
-          </span>
-        </p>
+        <div className="doble-hoja">
 
-        <p>
-          <strong>Porcentaje:</strong>{" "}
-          <span style={{ color: colorPrincipal, fontWeight: "bold" }}>
-            {resultado.porcentaje}
-          </span>
-        </p>
+  {/* ================= VIDEO ================= */}
+  <div className="hoja">
+    <h3>🎥 Análisis de Video</h3>
+
+    <p>
+      <strong>Emoción predominante:</strong>{" "}
+      <span style={{ color: colorPrincipal, fontWeight: "bold" }}>
+        {resultado.emocion_predominante}
+      </span>
+    </p>
+
+    <p>
+      <strong>Porcentaje:</strong>{" "}
+      <span style={{ color: colorPrincipal, fontWeight: "bold" }}>
+        {resultado.porcentaje}
+      </span>
+    </p>
+
+    <div className="grafica-box">
+      <Bar data={data} options={options} />
+    </div>
+
+    {resultado.imagen_emocion && (
+      <div className="imagen-box">
+        <h4>Frame representativo:</h4>
+        <img
+          src={`data:image/jpeg;base64,${resultado.imagen_emocion}`}
+          alt="frame"
+          className="imagen-emocion"
+        />
+      </div>
+    )}
+  </div>
+
+  {/* ================= AUDIO ================= */}
+<div className="hoja">
+  <h3>🎧 Análisis de Audio</h3>
+
+  <p>
+    <strong>Emoción predominante:</strong>{" "}
+    <span style={{ color: "#A9A9A9", fontWeight: "bold" }}>
+      {resultado.emocion_audio}
+    </span>
+  </p>
+
+  <p>
+    <strong>Eventos analizados:</strong>{" "}
+    {resultado.total_eventos_audio}
+  </p>
+
+  <div className="grafica-box">
+    <Bar data={audioData} options={options} />
+  </div>
+
+  {resultado.imagen_audio && (
+    <div className="imagen-box">
+      <h4>Segmento representativo:</h4>
+      <img
+        src={`data:image/jpeg;base64,${resultado.imagen_audio}`}
+        alt="audio-frame"
+        className="imagen-emocion"
+      />
+    </div>
+  )}
+</div>
 
 
-        <h4>Distribución de emociones:</h4>
-        <div className="grafica-box">
-          <Bar data={data} options={options} />
-        </div>
+</div>
 
-
-        {resultado.imagen_emocion && (
-          <div className="imagen-box">
-            <h4>Frame representativo:</h4>
-            <img
-              src={`data:image/jpeg;base64,${resultado.imagen_emocion}`}
-              alt="frame"
-              className="imagen-emocion"
-            />
-          </div>
-        )}
         <div></div>
         {resultado.pdf && (
           <div className="pdf-buttons">

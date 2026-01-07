@@ -17,6 +17,8 @@ from reportlab.pdfgen import canvas
 from reportlab.lib.units import cm
 from reportlab.lib.utils import ImageReader
 import matplotlib.pyplot as plt
+from services.audio_emotion import analizar_emocion_audio
+
 
 
 
@@ -158,6 +160,8 @@ async def analizar_video(file: UploadFile = File(...)):
     finally:
         cap.release()
         out.release()
+        resultado_audio = analizar_emocion_audio(temp_path)
+    
     if os.path.exists(temp_path):
         os.remove(temp_path)
 
@@ -243,10 +247,16 @@ async def analizar_video(file: UploadFile = File(...)):
         estado="COMPLETO" if estado["completo"] else "INCOMPLETO"
     )
 
+   
+
+    print(">>> Resultado análisis de audio:", resultado_audio)
+    
     print(f">>> 📄 PDF generado: {pdf_path}")
     return {
         "mensaje": "Análisis completado",
         "estado": "completo" if estado["completo"] else "incompleto",
+
+        # ===== VIDEO =====
         "frames_procesados": frame_count,
         "total_frames": total_frames,
         "rostros_detectados": total_faces,
@@ -255,9 +265,21 @@ async def analizar_video(file: UploadFile = File(...)):
         "distribucion": distribucion_porcentual,
         "imagen_emocion": image_base64,
         "video_procesado": output_video_path,
+
+        # ===== AUDIO =====
+        "emocion_audio": resultado_audio["emocion_audio_predominante"],
+        "total_eventos_audio": resultado_audio["total_segmentos"],
+
+        "distribucion_audio": resultado_audio["distribucion_audio"],
+        "imagen_audio": resultado_audio.get("imagen_audio"),
+
+        # ===== PDF =====
         "pdf": os.path.basename(pdf_path),
         "estado_file": status_file
     }
+
+    
+
 
     
 @app.get("/pdf/{nombre_pdf}")
